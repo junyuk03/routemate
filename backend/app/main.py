@@ -238,6 +238,21 @@ def add_settlement(party_id: uuid.UUID, body: SettlementCreate):
     return row
 
 
+@app.get("/api/parties/{party_id}/settlements")
+def list_settlements(party_id: uuid.UUID):
+    with get_conn() as conn:
+        rows = conn.execute(
+            """
+            SELECT id, party_id, member_name, amount, is_paid, updated_at
+            FROM settlements
+            WHERE party_id = %s
+            ORDER BY updated_at ASC
+            """,
+            (party_id,),
+        ).fetchall()
+    return rows
+
+
 @app.patch("/api/settlements/{settlement_id}")
 def update_settlement(settlement_id: uuid.UUID, body: SettlementUpdate):
     with get_conn() as conn:
