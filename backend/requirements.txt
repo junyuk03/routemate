@@ -3,3 +3,4 @@ uvicorn[standard]
 psycopg[binary]
 redis
 websockets
+boto3
